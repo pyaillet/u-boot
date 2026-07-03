@@ -1,0 +1,21 @@
+/dts-v1/;
+#include "sun8i-r40.dtsi"
+
+/ {
+    model = "Pocketbook B288";
+    compatible = "pocketbook,b288", "allwinner,sun8i-r40";
+
+    aliases {
+        serial0 = &uart0;
+    };
+
+    chosen {
+        stdout-path = "serial0:115200n8";
+    };
+};
+
+&uart0 {
+    pinctrl-names = "default";
+    pinctrl-0 = <&uart0_pb_pins>;
+    status = "okay";
+};
